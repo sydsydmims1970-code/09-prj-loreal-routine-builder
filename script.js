@@ -1,5 +1,5 @@
 // Add your class Cloudflare Worker URL here. Never put an API key in this file.
-const WORKER_URL = "https://loreal-routine.your-subdomain.workers.dev/";
+const WORKER_URL = "https://bitter-snow-a6ad.sydsydmims1970.workers.dev/";
 const STORAGE_KEY = "loreal-routine-selected-products";
 
 const categoryFilter = document.getElementById("categoryFilter");

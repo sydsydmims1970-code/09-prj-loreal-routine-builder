@@ -20,68 +20,96 @@
       <!------- Header / Branding ------->
       <header class="site-header">
         <img src="img/loreal-logo.png" alt="L'Oréal Logo" class="logo" />
+        <p class="eyebrow">YOUR PERSONAL BEAUTY EDIT</p>
         <h1 class="site-title">Smart Routine &amp; Product Advisor</h1>
+        <p class="intro">
+          Discover products from the brands you love, then build a routine
+          that feels like yours.
+        </p>
       </header>
 
       <!-- Category Filter -->
-      <div class="search-section">
-        <select id="categoryFilter">
-          <option value="" disabled selected>Choose a Category</option>
-          <option value="cleanser">Cleansers</option>
-          <option value="moisturizer">Moisturizers & Treatments</option>
-          <option value="haircare">Haircare</option>
-          <option value="makeup">Makeup</option>
-          <option value="hair color">Hair Color</option>
-          <option value="hair styling">Hair Styling</option>
-          <option value="men's grooming">Men's Grooming</option>
-          <option value="suncare">Suncare</option>
-          <option value="fragrance">Fragrance</option>
-        </select>
-      </div>
+      <main>
+        <section class="catalog-section" aria-labelledby="catalogTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">THE COLLECTION</p>
+              <h2 id="catalogTitle">Find your next favorite</h2>
+            </div>
+            <label class="visually-hidden" for="categoryFilter">
+              Filter products by category
+            </label>
+            <select id="categoryFilter">
+              <option value="" disabled selected>Choose a Category</option>
+              <option value="cleanser">Cleansers</option>
+              <option value="moisturizer">Moisturizers</option>
+              <option value="skincare">Skincare &amp; Treatments</option>
+              <option value="haircare">Haircare</option>
+              <option value="makeup">Makeup</option>
+              <option value="hair color">Hair Color</option>
+              <option value="hair styling">Hair Styling</option>
+              <option value="men's grooming">Men's Grooming</option>
+              <option value="suncare">Suncare</option>
+              <option value="fragrance">Fragrance</option>
+            </select>
+          </div>
 
-      <!-- Products Grid -->
-      <div id="productsContainer" class="products-grid"></div>
+          <!-- Products Grid -->
+          <div id="productsContainer" class="products-grid" aria-live="polite"></div>
+        </section>
 
-      <!-- Selected Products -->
-      <div class="selected-products">
-        <h2>Selected Products</h2>
-        <div id="selectedProductsList"></div>
-        <button id="generateRoutine" class="generate-btn">
-          <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Routine
-        </button>
-      </div>
-
-      <!------- Chat Area ------->
-      <section class="chatbox">
-        <h2>Let's Build Your Routine</h2>
-        <div id="chatWindow" class="chat-window"></div>
-
-        <form id="chatForm" class="chat-form">
-          <label for="userInput" class="visually-hidden">Message</label>
-          <input
-            id="userInput"
-            name="userInput"
-            type="text"
-            placeholder="Ask me about products or routines…"
-            autocomplete="off"
-            required
-          />
-          <button type="submit" id="sendBtn">
-            <i class="fa-solid fa-paper-plane"></i>
-            <span class="visually-hidden">Send</span>
+        <!-- Selected Products -->
+        <section class="selected-products" aria-labelledby="selectedTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">MADE FOR YOU</p>
+              <h2 id="selectedTitle">Your selection <span id="selectedCount">(0)</span></h2>
+            </div>
+            <button id="clearSelection" class="text-button" type="button" disabled>
+              Clear all
+            </button>
+          </div>
+          <div id="selectedProductsList" aria-live="polite"></div>
+          <button id="generateRoutine" class="generate-btn" type="button" disabled>
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Generate my routine
           </button>
-        </form>
-      </section>
+        </section>
+
+        <!------- Chat Area ------->
+        <section class="chatbox" aria-labelledby="chatTitle">
+          <div>
+            <p class="eyebrow">A LITTLE EXPERT GUIDANCE</p>
+            <h2 id="chatTitle">Let's build your routine</h2>
+            <p class="chat-intro">Your advisor is here for routine and beauty questions.</p>
+          </div>
+          <div id="chatWindow" class="chat-window" aria-live="polite" aria-label="Conversation">
+            <p class="welcome-message">
+              Choose a few products and generate your routine to get started.
+            </p>
+          </div>
+
+          <form id="chatForm" class="chat-form">
+            <label for="userInput" class="visually-hidden">Message</label>
+            <input
+              id="userInput"
+              name="userInput"
+              type="text"
+              placeholder="Ask a follow-up question…"
+              autocomplete="off"
+              required
+              disabled
+            />
+            <button type="submit" id="sendBtn" aria-label="Send message" disabled>
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+            </button>
+          </form>
+        </section>
+      </main>
+      <p id="appStatus" class="app-status" role="status" hidden></p>
 
       <!------- Footer Links ------->
       <footer class="site-footer">
-        <p>&copy; 2025 L'Oréal. All rights reserved.</p>
-        <nav>
-          <!-- These URLs are placeholders -->
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Use</a>
-          <a href="#">Contact</a>
-        </nav>
+        <p>Beauty, thoughtfully considered.</p>
       </footer>
     </div>
 

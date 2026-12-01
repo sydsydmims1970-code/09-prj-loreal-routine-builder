@@ -1,4 +1,17 @@
 # Project 9: L'Oréal Routine Builder
-L’Oréal is expanding what’s possible with AI, and now your chatbot is getting smarter. This week, you’ll upgrade it into a product-aware routine builder. 
 
-Users will be able to browse real L’Oréal brand products, select the ones they want, and generate a personalized routine using AI. They can also ask follow-up questions about their routine—just like chatting with a real advisor.
+Browse products by category, save a selection in the browser, and ask an AI advisor to build a routine using those products. Product descriptions are available on each product card, and follow-up questions use the full conversation history.
+
+## Connect the class Cloudflare Worker
+
+The browser sends a `messages` array to the class-hosted Cloudflare Worker. It does not call OpenAI directly, and no API key belongs in this project.
+
+1. Get the Worker URL provided by your instructor.
+2. In `script.js`, replace the example `WORKER_URL` with that URL.
+3. Confirm the Worker accepts a JSON request with a `messages` array and returns the usual chat-completion response shape: `choices[0].message.content`.
+
+The starter does not include an actual Worker URL or credentials. Do not deploy a Worker with an API key in this frontend repository; the key must stay in the Worker's secure environment.
+
+## Run locally
+
+Open the project through a local web server or Codespace preview so the browser can load `products.json`. Choose a category, add products, and generate a routine. Selected products are saved in local storage on that browser.

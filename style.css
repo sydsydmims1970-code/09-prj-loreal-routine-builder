@@ -100,7 +100,7 @@ summary:focus-visible {
   margin-top: 21px;
 }
 
-.search-section select {
+#categoryFilter {
   width: min(100%, 350px);
   min-height: 48px;
   padding: 0 42px 0 15px;
@@ -473,7 +473,7 @@ summary:focus-visible {
     align-items: flex-start;
   }
 
-  .search-section select {
+  #categoryFilter {
     width: 100%;
   }
 

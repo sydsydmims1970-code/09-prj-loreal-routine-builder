@@ -315,6 +315,8 @@ chatForm.addEventListener("submit", async (event) => {
     conversation.push({ role: "assistant", content: reply });
     addChatMessage("assistant", reply);
   } catch (error) {
+    // Keep failed questions out of the history sent with the next request.
+    conversation.pop();
     console.error("Could not send the follow-up question:", error);
     addChatMessage("assistant", error.message);
   } finally {
